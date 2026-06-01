@@ -1,0 +1,4 @@
+"Model","Imbalance_Handling","Accuracy","Macro_F1"
+"Multinomial Logistic Regression","Case weights (log-likelihood)",0.4241,0.3376
+"Random Forest","Class weights (bootstrap sampling)",0.6412,0.4006
+"XGBoost","Sample weights (gradient scaling)",0.5143,0.3994

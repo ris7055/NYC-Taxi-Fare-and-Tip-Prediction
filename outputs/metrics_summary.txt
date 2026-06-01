@@ -1,0 +1,115 @@
+=== Classification Results — WQD7004 ===
+
+Class Distribution:
+   Level Count Percent
+1 No Tip  5260     3.6
+2    Low 19868    13.6
+3 Medium 81253    55.6
+4   High 39875    27.3
+
+--- Multinomial Logistic Regression ---
+Confusion Matrix and Statistics
+
+          Reference
+Prediction No Tip  Low Medium High
+    No Tip    251  710   2594  593
+    Low       200 1098   3876  480
+    Medium    214 1131   5044  890
+    High      387 1034   4736 6012
+
+Overall Statistics
+                                          
+               Accuracy : 0.4241          
+                 95% CI : (0.4184, 0.4298)
+    No Information Rate : 0.5556          
+    P-Value [Acc > NIR] : 1               
+                                          
+                  Kappa : 0.1968          
+                                          
+ Mcnemar's Test P-Value : <2e-16          
+
+Statistics by Class:
+
+                     Class: No Tip Class: Low Class: Medium Class: High
+Sensitivity               0.238593    0.27637        0.3104      0.7539
+Specificity               0.861799    0.81976        0.8281      0.7106
+Pos Pred Value            0.060511    0.19420        0.6930      0.4940
+Neg Pred Value            0.968090    0.87816        0.4900      0.8851
+Prevalence                0.035966    0.13583        0.5556      0.2726
+Detection Rate            0.008581    0.03754        0.1724      0.2055
+Detection Prevalence      0.141812    0.19330        0.2489      0.4160
+Balanced Accuracy         0.550196    0.54806        0.5692      0.7322
+
+--- Random Forest ---
+Confusion Matrix and Statistics
+
+          Reference
+Prediction No Tip   Low Medium  High
+    No Tip      6    13     31    19
+    Low        91   567   1932   343
+    Medium    678  2907  12654  2084
+    High      277   486   1633  5529
+
+Overall Statistics
+                                          
+               Accuracy : 0.6412          
+                 95% CI : (0.6357, 0.6467)
+    No Information Rate : 0.5556          
+    P-Value [Acc > NIR] : < 2.2e-16       
+                                          
+                  Kappa : 0.3643          
+                                          
+ Mcnemar's Test P-Value : < 2.2e-16       
+
+Statistics by Class:
+
+                     Class: No Tip Class: Low Class: Medium Class: High
+Sensitivity              0.0057034    0.14271        0.7787      0.6933
+Specificity              0.9977658    0.90640        0.5639      0.8874
+Pos Pred Value           0.0869565    0.19332        0.6906      0.6977
+Neg Pred Value           0.9641548    0.87058        0.6709      0.8853
+Prevalence               0.0359658    0.13583        0.5556      0.2726
+Detection Rate           0.0002051    0.01938        0.4326      0.1890
+Detection Prevalence     0.0023590    0.10027        0.6264      0.2709
+Balanced Accuracy        0.5017346    0.52456        0.6713      0.7903
+
+--- XGBoost ---
+Confusion Matrix and Statistics
+
+          Reference
+Prediction No Tip  Low Medium High
+    No Tip    156  417   1609  421
+    Low       258 1387   4843  729
+    Medium    361 1667   8078 1402
+    High      277  502   1720 5423
+
+Overall Statistics
+                                          
+               Accuracy : 0.5143          
+                 95% CI : (0.5086, 0.5201)
+    No Information Rate : 0.5556          
+    P-Value [Acc > NIR] : 1               
+                                          
+                  Kappa : 0.276           
+                                          
+ Mcnemar's Test P-Value : <2e-16          
+
+Statistics by Class:
+
+                     Class: No Tip Class: Low Class: Medium Class: High
+Sensitivity               0.148289    0.34911        0.4971      0.6800
+Specificity               0.913221    0.76936        0.7362      0.8825
+Pos Pred Value            0.059931    0.19219        0.7019      0.6845
+Neg Pred Value            0.966375    0.88263        0.5394      0.8803
+Prevalence                0.035966    0.13583        0.5556      0.2726
+Detection Rate            0.005333    0.04742        0.2762      0.1854
+Detection Prevalence      0.088991    0.24674        0.3934      0.2708
+Balanced Accuracy         0.530755    0.55923        0.6166      0.7813
+
+=== Model Comparison ===
+                            Model                 Imbalance_Handling Accuracy Macro_F1
+1 Multinomial Logistic Regression      Case weights (log-likelihood)   0.4241   0.3376
+2                   Random Forest Class weights (bootstrap sampling)   0.6412   0.4006
+3                         XGBoost  Sample weights (gradient scaling)   0.5143   0.3994
+
+Best model (Macro F1): Random Forest 

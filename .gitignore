@@ -1,0 +1,11 @@
+.Rhistory
+.RData
+.Rproj.user/
+.Ruserdata
+
+outputs/*.png
+outputs/*.jpg
+outputs/*.pdf
+
+.DS_Store
+Thumbs.db
